@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Viviendas (Caso de Estudio) - TP5 (ej: 4)</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM"
+      crossorigin="anonymous"
+    />
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+    <header class="bg-dark text-white text-center py-3 shadow-sm border-bottom border-secondary">
+        <div class="container">
+            <h1 class="fw-bold mb-0">Sistema de Gestión de Viviendas</h1>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-info" href="#">SGV</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPrincipal" aria-controls="navPrincipal" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navPrincipal">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#seccion-registro">Registro de Vivienda y Barrios</a></li>
+                    <li class="nav-item">
+                        <div class="dropdown">
+                            <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Viviendas
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Ver Viviendas</a></li>
+                                <li><a class="dropdown-item" href="#">Buscar Vivienda</a></li>
+                                <li><a class="dropdown-item" href="#">Eliminar Vivienda</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item ms-md-2 mt-2 mt-md-0">
+                        <div class="dropdown">
+                            <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Barrios
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Ver Barrios</a></li>
+                                <li><a class="dropdown-item" href="#">Buscar Barrio</a></li>
+                                <li><a class="dropdown-item" href="#">Eliminar Barrio</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5 flex-grow-1">
+
+        <section class="mb-5 shadow rounded overflow-hidden bg-black">
+            <div class="container-xl p-0"> 
+                <div id="carruselViviendas" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#carruselViviendas" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#carruselViviendas" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#carruselViviendas" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        <button type="button" data-bs-target="#carruselViviendas" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="img/foto1.png" class="d-block w-100" style="height: 400px; object-fit: cover;" alt="Planificación urbana">
+                            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                                <h5 class="fw-bold text-white">Viviendas</h5>
+                                <p>Interfaz para gestión de viviendas y barrios.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="img/foto2.png" class="d-block w-100" style="height: 400px; object-fit: cover;" alt="Viviendas Modernas">
+                            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                                <h5 class="fw-bold text-white">Viviendas</h5>
+                                <p>Contienen número y calle, titular y cantidad de Habitantes. Pertenecen a un Barrio.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="img/foto3.png" class="d-block w-100" style="height: 400px; object-fit: cover;" alt="Estructura de Barrios">
+                            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                                <h5 class="fw-bold text-white">Barrio</h5>
+                                <p>Control exacto de Barrios por ID, con nombre de barrio.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="img/foto4.png" class="d-block w-100" style="height: 400px; object-fit: cover;" alt="Operaciones del Sistema">
+                            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                                <h5 class="fw-bold text-white">Gestión Operativa</h5>
+                                <p>Búsquedas, Inserción y Eliminación de Viviendas y Barrios.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carruselViviendas" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Anterior</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carruselViviendas" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Siguiente</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="row g-4 mb-5" id="seccion-viviendas">
+            <h3 class="fw-bold text-dark mb-3">Estructura</h3>
+            
+            <div class="col-12 col-md-6">
+                <div class="card h-100 shadow-sm border-dark">
+                    <div class="card-header bg-dark text-white fw-bold">
+                        TABLA: VIVIENDAS
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold text-primary mb-3">Campos y Tipos de Datos:</h5>
+                        <ul class="list-group list-group-flush small">
+                            <li class="list-group-item"><strong>ID:</strong> Numérico (5) <span class="badge bg-primary float-end">PK</span></li>
+                            <li class="list-group-item"><strong>CALLE:</strong> Texto (50)</li>
+                            <li class="list-group-item"><strong>NRO:</strong> Numérico (5)</li>
+                            <li class="list-group-item"><strong>TITULAR:</strong> Texto (40)</li>
+                            <li class="list-group-item"><strong>HABITANTES:</strong> Numérico (2)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6" id="seccion-barrios">
+                <div class="card h-100 shadow-sm border-dark">
+                    <div class="card-header bg-dark text-white fw-bold">
+                        TABLA: BARRIOS
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold text-primary mb-3">Campos y Tipos de Datos:</h5>
+                        <ul class="list-group list-group-flush small">
+                            <li class="list-group-item"><strong>ID:</strong> Numérico (5) <span class="badge bg-primary float-end">PK</span></li>
+                            <li class="list-group-item"><strong>NOMBRE:</strong> Texto (30)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white p-4 border rounded shadow-sm" id="seccion-registro">
+            <h3 class="fw-bold mb-1 text-dark">Formulario de Carga de Datos</h3>
+            <p class="text-secondary small mb-4">Ingrese la información respetando las indicaciones.</p>
+            <hr class="mb-4">
+
+            <form>
+                <h5 class="text-info fw-bold mb-3">1. Registro de Barrio</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-sm-4">
+                        <label for="barrioId" class="form-label fw-bold">ID Barrio</label>
+                        <input type="number" class="form-control" id="barrioId" min="1" max="99999" placeholder="Ej: 10450" required>
+                    </div>
+                    <div class="col-12 col-sm-8">
+                        <label for="barrioNombre" class="form-label fw-bold">Nombre del Barrio</label>
+                        <input type="text" class="form-control" id="barrioNombre" maxlength="30" placeholder="Máximo 30 caracteres" required>
+                    </div>
+                </div>
+
+                <h5 class="text-info fw-bold mb-3">2. Especificaciones de la Vivienda</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-sm-4">
+                        <label for="viviendaId" class="form-label fw-bold">ID Vivienda</label>
+                        <input type="number" class="form-control" id="viviendaId" min="1" max="99999" placeholder="Ej: 20310" required>
+                    </div>
+                    <div class="col-12 col-sm-5">
+                        <label for="viviendaCalle" class="form-label fw-bold">Calle</label>
+                        <input type="text" class="form-control" id="viviendaCalle" maxlength="50" placeholder="Nombre de calle (Máx 50)" required>
+                    </div>
+                    <div class="col-12 col-sm-3">
+                        <label for="viviendaNro" class="form-label fw-bold">Nro</label>
+                        <input type="number" class="form-control" id="viviendaNro" min="1" max="99999" placeholder="Ej: 1450" required>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-sm-8">
+                        <label for="viviendaTitular" class="form-label fw-bold">Titular de la Vivienda</label>
+                        <input type="text" class="form-control" id="viviendaTitular" maxlength="40" placeholder="Nombre y apellido del propietario (Máx 40)" required>
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <label for="viviendaHabitantes" class="form-label fw-bold">Cant. Habitantes</label>
+                        <input type="number" class="form-control" id="viviendaHabitantes" min="0" max="99" placeholder="Ej: 4" required>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <button type="reset" class="btn btn-secondary fw-bold px-4">Limpiar</button>
+                    <button type="submit" class="btn btn-primary fw-bold px-5">Guardar Registro</button>
+                </div>
+            </form>
+        </section>
+
+        <div id="seccion-gestiones" class="mt-5"></div>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3 mt-auto border-top border-secondary">
+        <div class="container">
+            <p class="mb-0 small text-white-50">&copy; 2026 - Gallardo Víctor - UNPA-UARG</p>
+            <p class="mb-0 small text-white-50">Laboratorio de Programación</p>
+        </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+      crossorigin="anonymous"
+    ></script>
+</body>
+</html>
